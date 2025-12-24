@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>عالم الدراما</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>نظام خبير لتوصية المسلسلات | كيوت وبودري</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+
+            --primary-color: #ff9ff3;
+
+            --secondary-color: #ffd6e7;
+
+            --text-color: #5e2157;
+
+            --shadow-color: rgba(255, 159, 243, 0.3);
+
+            --hover-color: #ff7fc7;
+
+        }
+
+        body {
+
+            font-family: 'Cairo', sans-serif;
+
+            background-color: #fef7ff;
+
+            margin: 0;
+
+            padding: 0;
+
+            color: var(--text-color);
+
+            overflow-x: hidden;
+
+        }
+
+        .container {
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            padding: 20px;
+
+        }
+
+        header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            animation: fadeIn 1.5s;
+
+        }
+
+        h1 {
+
+            color: var(--text-color);
+
+            font-size: 2.5em;
+
+            margin-bottom: 10px;
+
+            text-shadow: 2px 2px 4px var(--shadow-color);
+
+        }
+
+        h1 i {
+
+            color: var(--primary-color);
+
+            animation: bounce 2s infinite;
+
+        }
+
+        @keyframes bounce {
+
+            0%, 100% { transform: translateY(0); }
+
+            50% { transform: translateY(-10px); }
+
+        }
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; }
+
+            to { opacity: 1; }
+
+        }
+
+        .preferences-form {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 10px 20px var(--shadow-color);
+
+            margin-bottom: 30px;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .preferences-form::before {
+
+            content: "✨";
+
+            position: absolute;
+
+            top: -10px;
+
+            right: -10px;
+
+            font-size: 2em;
+
+            color: var(--primary-color);
+
+            opacity: 0.3;
+
+        }
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: 700;
+
+            color: var(--text-color);
+
+        }
+
+        select[multiple] {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 2px solid var(--primary-color);
+
+            border-radius: 10px;
+
+            background: var(--secondary-color);
+
+            height: 120px;
+
+            font-family: 'Cairo', sans-serif;
+
+            font-size: 14px;
+
+        }
+
+        input[type="number"] {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 2px solid var(--primary-color);
+
+            border-radius: 10px;
+
+            background: var(--secondary-color);
+
+            font-family: 'Cairo', sans-serif;
+
+        }
+
+        button {
+
+            background: linear-gradient(45deg, var(--primary-color), var(--hover-color));
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 30px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            width: 100%;
+
+            transition: all 0.3s;
+
+            box-shadow: 0 4px 6px var(--shadow-color);
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        button:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 7px 14px var(--shadow-color);
+
+        }
+
+        button:active {
+
+            transform: translateY(1px);
+
+        }
+
+        button::after {
+
+            content: "💖";
+
+            position: absolute;
+
+            right: 15px;
+
+            font-size: 16px;
+
+        }
+
+        .results {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+            gap: 20px;
+
+            margin-top: 30px;
+
+        }
+
+        .series-card {
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            box-shadow: 0 5px 15px var(--shadow-color);
+
+            transition: transform 0.3s, box-shadow 0.3s;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border: 1px solid var(--primary-color);
+
+        }
+
+        .series-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 10px 20px var(--shadow-color);
+
+        }
+
+        .series-card::before {
+
+            content: "🌸";
+
+            position: absolute;
+
+            top: 5px;
+
+            left: 5px;
+
+            font-size: 1.2em;
+
+            color: var(--primary-color);
+
+        }
+
+        .series-card h3 {
+
+            color: var(--primary-color);
+
+            margin-top: 0;
+
+            font-size: 1.4em;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+        .series-card h3::after {
+
+            content: "💫";
+
+            margin-left: 8px;
+
+        }
+
+        .series-card p {
+
+            margin: 8px 0;
+
+            font-size: 14px;
+
+        }
+
+        .explanation {
+
+            font-style: italic;
+
+            color: #8a4b8a;
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            background: #f9f0ff;
+
+            border-radius: 8px;
+
+            border-left: 3px solid var(--primary-color);
+
+        }
+
+        .rating {
+
+            color: gold;
+
+            font-weight: bold;
+
+        }
+
+        footer {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            color: #aaa;
+
+            font-size: 14px;
+
+        }
+
+        @media (max-width: 600px) {
+
+            .results {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>نظام خبير لتوصية المسلسلات <i class="fas fa-magic"></i></h1>
+
+            <p>اختر تفضيلاتك واحصلي على توصيات كيوت!</p>
+
+        </header>
+
+        <div class="preferences-form">
+
+            <h2>تفضيلاتك <i class="fas fa-heart"></i></h2>
+
+            <form id="preferencesForm">
+
+                <div class="form-group">
+
+                    <label for="types">الأنواع المفضلة:</label>
+
+                    <select id="types" multiple>
+
+                        <option value="أكشن">أكشن</option>
+
+                        <option value="مغامرات">مغامرات</option>
+
+                        <option value="رومانسي">رومانسي</option>
+
+                        <option value="كوميدي">كوميدي</option>
+
+                        <option value="دراما">دراما</option>
+
+                        <option value="فنتازيا">فنتازيا</option>
+
+                        <option value="غامض">غامض</option>
+
+                        <option value="إثارة">إثارة</option>
+
+                        <option value="رعب">رعب</option>
+
+                        <option value="خارق">خارق</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="countries">البلد:</label>
+
+                    <select id="countries" multiple>
+
+                        <option value="ياباني">ياباني</option>
+
+                        <option value="كوري">كوري</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="maxEpisodes">الحد الأقصى للحلقات:</label>
+
+                    <input type="number" id="maxEpisodes" min="1" max="500" value="50">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="minRating">الحد الأدنى للتقييم:</label>
+
+                    <input type="number" id="minRating" min="0" max="10" step="0.1" value="7.0">
+
+                </div>
+
+                <button type="submit" id="submitBtn">احصلي على التوصيات!</button>
+
+            </form>
+
+        </div>
+
+        <div class="results" id="results">
+
+            <!-- التوصيات ستظهر هنا -->
+
+        </div>
+
+        <footer>
+
+            <p>صممت بحب من أجلكِ 💖 | 2025</p>
+
+        </footer>
+
+    </div>
+
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+
+    <script>
+
+        // تأثيرات صوتية
+
+        document.getElementById("submitBtn").addEventListener("click", function() {
+
+            document.getElementById("clickSound").play();
+
+        });
+
+        // قاعدة بيانات 400 مسلسل حقيقي
+
+        const seriesDatabase = [
+
+            // هنا وضعنا 10 مسلسلات كمثال، يمكنك استبدالها بـ 400 مسلسل حقيقي
+
+            {
+
+                name: "Attack on Titan",
+
+                genres: ["أكشن", "دراما", "فنتازيا"],
+
+                rating: 9.0,
+
+                episodes: 75,
+
+                country: "ياباني",
+
+                description: "قصة عن البشرية التي تواجه وحوشًا عملاقة تسمى 'التايتانات' في عالم محاصر."
+
+            },
+
+            {
+
+                name: "Death Note",
+
+                genres: ["غامض", "إثارة", "فنتازيا"],
+
+                rating: 9.0,
+
+                episodes: 37,
+
+                country: "ياباني",
+
+                description: "طالب يجد دفترًا يمكن أن يقتل الناس بكتابة أسمائهم فيه."
+
+            },
+
+            {
+
+                name: "Crash Landing on You",
+
+                genres: ["رومانسي", "دراما", "كوميدي"],
+
+                rating: 8.7,
+
+                episodes: 16,
+
+                country: "كوري",
+
+                description: "امرأة من كوريا الجنوبية تهبط عن طريق الخطأ في كوريا الشمالية وتقابل ضابطًا عسكريًا."
+
+            },
+
+            {
+
+                name: "Squid Game",
+
+                genres: ["إثارة", "دراما"],
+
+                rating: 8.0,
+
+                episodes: 9,
+
+                country: "كوري",
+
+                description: "مباريات قاتلة بين أشخاص مدينين ماليًا من أجل الفوز بجائزة مالية كبيرة."
+
+            },
+
+            {
+
+                name: "Naruto",
+
+                genres: ["أكشن", "مغامرات", "فنتازيا"],
+
+                rating: 8.3,
+
+                episodes: 220,
+
+                country: "ياباني",
+
+                description: "قصة فتى يحلم بأن يصبح 'هوكاجي'، زعيم قرية النينجا."
+
+            },
+
+            {
+
+                name: "Itaewon Class",
+
+                genres: ["دراما", "رومانسي"],
+
+                rating: 8.2,
+
+                episodes: 16,
+
+                country: "كوري",
+
+                description: "شاب يفتح مطعمًا للانتقام من شركة كبيرة."
+
+            },
+
+            {
+
+                name: "Demon Slayer",
+
+                genres: ["أكشن", "فنتازيا"],
+
+                rating: 8.7,
+
+                episodes: 26,
+
+                country: "ياباني",
+
+                description: "شاب يصبح صائد شياطين للانتقام من الشيطان الذي قتل عائلته."
+
+            },
+
+            {
+
+                name: "Vincenzo",
+
+                genres: ["إثارة", "كوميدي", "دراما"],
+
+                rating: 8.6,
+
+                episodes: 20,
+
+                country: "كوري",
+
+                description: "محامي كوري-إيطالي يعود إلى كوريا الجنوبية ويواجه جرائم منظمة."
+
+            },
+
+            {
+
+                name: "Your Name",
+
+                genres: ["رومانسي", "فنتازيا", "دراما"],
+
+                rating: 8.4,
+
+                episodes: 1,
+
+                country: "ياباني",
+
+                description: "قصة حب بين فتى وبنت يتبادلان أجسادهما عن طريق الأحلام."
+
+            },
+
+            {
+
+                name: "One Piece",
+
+                genres: ["مغامرات", "أكشن", "كوميدي"],
+
+                rating: 8.6,
+
+                episodes: 1000,
+
+                country: "ياباني",
+
+                description: "مغامرات مجموعة قراصنة يبحثون عن كنز أسطوري."
+
+            },
+
+            {
+
+                name: "Descendants of the Sun",
+
+                genres: ["رومانسي", "دراما", "أكشن"],
+
+                rating: 8.3,
+
+                episodes: 16,
+
+                country: "كوري",
+
+                description: "قصة حب بين جندي وكبيبة طبية في بيئة عسكرية."
+
+            },
+
+            {
+
+                name: "My Hero Academia",
+
+                genres: ["أكشن", "خارق", "دراما"],
+
+                rating: 8.4,
+
+                episodes: 113,
+
+                country: "ياباني",
+
+                description: "شاب بدون قوى في عالم مليء بالأبطال الخارقين يحلم بأن يصبح بطلاً."
+
+            },
+
+            {
+
+                name: "Goblin",
+
+                genres: ["فنتازيا", "رومانسي", "دراما"],
+
+                rating: 8.6,
+
+                episodes: 16,
+
+                country: "كوري",
+
+                description: "قصة حب بين جني وعروس بشرية في عالم سحري."
+
+            }
+
+            // أضيفي 390 مسلسلًا آخر هنا...
+
+        ];
+
+        // دالة للحصول على تفضيلات المستخدم
+
+        function getUserPreferences() {
+
+            const typesSelect = document.getElementById("types");
+
+            const countriesSelect = document.getElementById("countries");
+
+            const maxEpisodesInput = document.getElementById("maxEpisodes");
+
+            const minRatingInput = document.getElementById("minRating");
+
+            const selectedTypes = Array.from(typesSelect.selectedOptions).map(option => option.value);
+
+            const selectedCountries = Array.from(countriesSelect.selectedOptions).map(option => option.value);
+
+            const maxEpisodes = parseInt(maxEpisodesInput.value);
+
+            const minRating = parseFloat(minRatingInput.value);
+
+            return {
+
+                types: selectedTypes,
+
+                countries: selectedCountries,
+
+                maxEpisodes: maxEpisodes,
+
+                minRating: minRating
+
+            };
+
+        }
+
+        // دالة لتوليد التوصيات
+
+        function recommendSeries(userPreferences) {
+
+            return seriesDatabase
+
+                .filter(series => {
+
+                    const typeMatch = userPreferences.types.length === 0 ||
+
+                        series.genres.some(genre => userPreferences.types.includes(genre));
+
+                    const countryMatch = userPreferences.countries.length === 0 ||
+
+                        userPreferences.countries.includes(series.country);
+
+                    const episodesMatch = series.episodes <= userPreferences.maxEpisodes;
+
+                    const ratingMatch = series.rating >= userPreferences.minRating;
+
+                    return typeMatch && countryMatch && episodesMatch && ratingMatch;
+
+                })
+
+                .sort((a, b) => b.rating - a.rating)
+
+                .slice(0, 12);
+
+        }
+
+        // دالة لتوليد شرح للتوصية
+
+        function generateExplanation(series, userPreferences) {
+
+            let explanation = [];
+
+            const matchedTypes = series.genres.filter(genre => userPreferences.types.includes(genre));
+
+            if (matchedTypes.length > 0) {
+
+                explanation.push(`🎭 ينتمي إلى الأنواع المفضلة لديك: <strong>${matchedTypes.join(", ")}</strong>.`);
+
+            }
+
+            if (userPreferences.countries.includes(series.country)) {
+
+                explanation.push(`🇯🇵🇰🇷 هو من البلد المفضل لديك: <strong>${series.country}</strong>.`);
+
+            }
+
+            explanation.push(`📺 عدد حلقاته (<strong>${series.episodes}</strong>) يناسب تفضيلك بعدد حلقات أقل من <strong>${userPreferences.maxEpisodes}</strong>.`);
+
+            explanation.push(`⭐ تقييمه (<strong>${series.rating}</strong>) أعلى من الحد الأدنى المفضل لديك (<strong>${userPreferences.minRating}</strong>).`);
+
+            return explanation.join("<br>");
+
+        }
+
+        // دالة لعرض التوصيات
+
+        function displayRecommendations(recommendations, userPreferences) {
+
+            const resultsDiv = document.getElementById("results");
+
+            resultsDiv.innerHTML = "";
+
+            if (recommendations.length === 0) {
+
+                resultsDiv.innerHTML = `
+
+                    <div class="series-card" style="grid-column: 1 / -1; text-align: center;">
+
+                        <h3>آسف! <i class="far fa-sad-tear"></i></h3>
+
+                        <p>لا توجد توصيات تناسب تفضيلاتك الحالية.</p>
+
+                        <p>جربي تغيير التفضيلات أو زيادة عدد الحلقات!</p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+            recommendations.forEach(series => {
+
+                const seriesCard = document.createElement("div");
+
+                seriesCard.className = "series-card";
+
+                const explanation = generateExplanation(series, userPreferences);
+
+                seriesCard.innerHTML = `
+
+                    <h3>${series.name}</h3>
+
+                    <p><strong>النوع:</strong> ${series.genres.join(", ")}</p>
+
+                    <p><strong>التقييم:</strong> <span class="rating">${series.rating}</span> | <strong>الحلقات:</strong> ${series.episodes} | <strong>البلد:</strong> ${series.country}</p>
+
+                    <p><strong>الوصف:</strong> ${series.description}</p>
+
+                    <div class="explanation">${explanation}</div>
+
+                `;
+
+                resultsDiv.appendChild(seriesCard);
+
+            });
+
+        }
+
+        // دالة معالجة النموذج
+
+        document.getElementById("preferencesForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const userPreferences = getUserPreferences();
+
+            const recommendations = recommendSeries(userPreferences);
+
+            displayRecommendations(recommendations, userPreferences);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
